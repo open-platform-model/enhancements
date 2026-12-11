@@ -26,7 +26,8 @@ Violations fail PR review, even where `task vet` does not catch them. The `enhan
 - **A human owns the intent.** The proposer owns `proposal.md` word for word. An agent drafts only from what the proposer said, and changes it only on their instruction.
 - **Sequencing constraints are design prose.** State what must exist before what, and why, in a theme of `design.md`. Do not write a plan. `tasks.md` is advice on order, not a schedule.
 - **Run `task vet` after any edit under an entry, and `task check` before a PR.** Run `task index` after any `config.yaml` change, and after any edit that changes a generated file.
-- Rules file: `RULES.md`
+- A request in words to build, apply or implement an OpenSpec change, or to work through its tasks, loads `idea-to-code:build` and never `openspec-apply-change`.
+- A verify run on an OpenSpec change also applies `openspec/verify.md`, because the generated verify skill does not name that file.
 
 ## Source of truth precedence
 
