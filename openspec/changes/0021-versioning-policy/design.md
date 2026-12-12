@@ -42,11 +42,24 @@ A `-beta.N` line is pre-stable with a stronger promise than alpha. It is on the 
 
 ### GA has written exit criteria
 
-A beta line drops its suffix only when every exit criterion holds, except the one that is a guideline. The criteria are things a consumer can check from outside: the announced breaking change (enhancement 0013) is delivered; draft entries that would break a GA line are named; the controller's CRD version is decided; "latest" resolves to GA; no new pin names a prerelease of a GA line; templates and the quickstart are republished; GA releases are cut in dependency order (core, library, controller, the controller module's first v1, CLI); and a repository can cut a release branch before its line goes GA. For the first GA the controller serves `v1alpha1` with no conversion.
+A beta line drops its suffix only when every exit criterion holds or carries a recorded waiver, except the one that is a guideline. The criteria are things a consumer can check from outside: the announced breaking change (enhancement 0013) is delivered; draft entries that would break a GA line are named; the controller's CRD version is decided; "latest" resolves to GA; no new pin names a prerelease of a GA line; templates and the quickstart are republished; GA releases are cut in dependency order (core, library, controller, the controller module's first v1, CLI); and a repository can cut a release branch before its line goes GA. For the first GA the controller serves `v1alpha1` with no conversion.
 
 ### The kernel library has an API-quality bar
 
 GA freezes the library's exported API, so four criteria apply first. Render output is plain data, not a live CUE value. A caller tells each fetch or resolution failure by type, not by message text. The main specs pass strict validation, and the documents match the code. Three quiet betas in a row are evidence the API has settled, but that one is a guideline: the owner judges.
+
+### A waiver sets one rule aside for one release
+
+A GA exit criterion and the stable table bind every release. The owner may set one of them aside for one named release by a waiver: a dated decision, recorded here and on the policy page, that names the rule and gives the reason. The rule keeps its text and binds every later release. The owner chose this on 2026-12-12 over rewriting the rules to fit the first GA.
+
+The first GA is 1.0.0 of the kernel library, the CLI and the controller, on core 1.2.0. It is a minimal release of today's model, and the owner decided these points for it on 2026-12-11:
+
+- **Waiver of "A stable line breaks as a new major".** Core 1.2.0 carries the schemas of the core beta line, so it breaks core 1.1.0 under a minor number. A GA release cannot pin a prerelease, and core 2.0.0 stays free for the next change of the model. The owner first accepted this in October 2026.
+- **What that waiver leaves behind.** The retired version 1 catalog line and the version 1 module fleet stay on core 1.1.0 and get no release for core 1.2.0. The catalog and the fleet on the main branches replace them.
+- **Waiver of "A GA line can cut a release branch".** The release-branch automation is built after 1.0.0, before the first breaking change for the next major lands on a main branch. A minimal release does not wait for a path it does not use, and until that change lands a fix for 1.x ships from the main branch.
+- **Waiver of "The announced breaking change lands before GA".** The undelivered part of enhancement 0013 waits for the next major, because the first GA holds today's model only.
+- **The list for "Draft entries that would break GA are named".** Enhancements 0013, 0017 and 0026 are the draft entries marked breaking. The breaking part of each waits for the next major of the lines it breaks.
+- **A tag pin of the shared documentation workflow.** A repository names that workflow by release tag. The immutable-tag rulesets cover the repository that publishes it, so the tag is a fixed ref, and each repository records an exception where a scanner asks for a commit SHA.
 
 ### The CLI ceiling compares MAJOR.MINOR
 
@@ -79,6 +92,7 @@ Each rule reaches one of four layers. Convention writes the rule down. A claim i
 - **An immutable release burns a version on a mistake.** The cost is one number.
 - **A tag rule is only as strong as its bypass list.** Only organization owners edit a ruleset, and the edit is audited.
 - **Two lines release one version.** The cut action and the main release path both refuse that case.
+- **Waivers become a habit.** Each one is dated, covers one release and is published with the policy.
 
 ## Considered and rejected
 
@@ -94,6 +108,7 @@ Each rule reaches one of four layers. Convention writes the rule down. A claim i
 - Considered additive-only from the first beta; rejected because a breaking change lands during beta.
 - Considered a beta break crossing a module major; rejected because it resets the path to GA.
 - Considered a GA exit checklist tracked in this entry; rejected because an entry stores rules, not progress.
+- Considered rewriting the rules to fit the first GA; rejected because the weaker rules would bind every later release.
 - Considered keeping the full-version ceiling; rejected because counters restart at beta.1.
 - Considered letting the ceiling refuse install; rejected because install is the recovery path.
 - Considered moving tags to repair a release; rejected because pins and caches hold the first content.

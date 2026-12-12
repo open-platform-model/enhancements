@@ -1,6 +1,6 @@
 ## Purpose
 
-When a beta line may drop its suffix. These are the criteria a consumer can check from outside the repos.
+When a beta line may drop its suffix. These are the criteria a consumer can check from outside the repos. A criterion binds a release unless a recorded waiver covers that release.
 
 ## ADDED Requirements
 
@@ -84,3 +84,22 @@ Before a line of a repository that the immutable-tag rule covers reaches GA, tha
 
 - **WHEN** a repository has not proven the cut action in the sandbox
 - **THEN** its line does not reach GA
+
+### Requirement: A waiver is a dated owner decision
+
+A release SHALL depart from a GA exit criterion or from the stable table only under a waiver. A waiver SHALL be a decision of the owner that the policy records with its date, the rule it sets aside, the release it covers and the reason. It SHALL cover the named release only, and the rule SHALL bind every later release.
+
+#### Scenario: A criterion fails with no waiver
+
+- **WHEN** a line is about to reach GA, an exit criterion does not hold, and the policy records no waiver of that criterion for that release
+- **THEN** the line does not reach GA
+
+#### Scenario: A recorded waiver
+
+- **WHEN** the policy records a waiver that names an exit criterion, the GA release and the reason
+- **THEN** that release ships with the criterion unmet, and the criterion binds every later release
+
+#### Scenario: A break under a minor number
+
+- **WHEN** a stable line releases a breaking change without a new major, and the policy records a waiver of the stable table for that release
+- **THEN** that release ships, and the next breaking change of the line is a new major

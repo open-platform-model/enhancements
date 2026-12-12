@@ -38,7 +38,7 @@
 
 ## 5. Policy publication
 
-- [ ] 5.1 opmodel.dev: publish the policy page with the universal rules and one section per artifact class, and pin docs sources by tag or full SHA
+- [ ] 5.1 opmodel.dev: publish the policy page with the universal rules, one section per artifact class and the recorded waivers, and pin docs sources by tag or full SHA
 - [ ] 5.2 core: point the versioning table at the policy and define breaking against the published definitions
 - [ ] 5.3 catalog_opm: state how a contract-level event moves the build number, and point the repo notes at the policy
 - [ ] 5.4 modules: state the config-schema rule and the fleet's release convention, and point the repo notes at the policy
