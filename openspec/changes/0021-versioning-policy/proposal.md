@@ -11,7 +11,7 @@ Every artifact carries a SemVer. Only the catalog contract has a written rule an
 - A module's version is bound to its config schema. A break is a major, an addition a minor, a fix a patch.
 - One policy covers nine artifact classes. Each answers the same five questions. Settled rules are copied under their source.
 - A beta line breaks only as a declared change with a migration note, and reaches GA only when written exit criteria hold. The CLI compares `MAJOR.MINOR` when it checks the controller version.
-- Release tags are immutable. A bad release is fixed by the next version. A released minor gets a lazy maintenance branch.
+- Release tags are immutable. A bad release is fixed by the next version. A major that `main` has left is released from one long-lived branch.
 - The controller installs from a registry module on its own version train.
 
 ## What this is not

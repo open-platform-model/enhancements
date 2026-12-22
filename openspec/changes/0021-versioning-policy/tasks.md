@@ -10,11 +10,11 @@
 
 ## 2. Release branches
 
-- [ ] 2.1 core: adopt the release-branch automation (cut action, branch release workflow, branch pull-request checks) once the sandbox proves it
-- [ ] 2.2 library: adopt the release-branch automation once the sandbox proves it
-- [ ] 2.3 cli: adopt the release-branch automation once the sandbox proves it
-- [ ] 2.4 opm-controller: adopt the release-branch automation once the sandbox proves it
-- [ ] 2.5 catalog_opm: adopt the release-branch automation once the sandbox proves it, releasing only the branch's own component
+- [ ] 2.1 core: refuse on the main branch a version of a major that has a branch, and let the branch release minors
+- [ ] 2.2 library: release from the main branch and from the branch of major 1 with one workflow
+- [ ] 2.3 cli: release from the main branch and from the branch of major 1 with one workflow
+- [ ] 2.4 opm-controller: release the controller and its install module from the main branch and from the branch of major 1 with one workflow
+- [ ] 2.5 catalog_opm: release from the main branch and from the branch of major 4 with one workflow
 
 ## 3. Beta line and GA
 

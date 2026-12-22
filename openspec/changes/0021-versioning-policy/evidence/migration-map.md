@@ -32,7 +32,7 @@ The old text stays in git at that commit: `git show 18705155d2c7312029132c30d2b1
 | 0021:D8:R7 | kept | ga-exit-criteria/No new pin names a GA line's prerelease | |
 | 0021:D8:R8 | kept | ga-exit-criteria/Templates and the quickstart follow GA | |
 | 0021:D8:R9 | kept | ga-exit-criteria/GA releases are cut in dependency order | |
-| 0021:D8:R10 | kept | ga-exit-criteria/A GA line can cut a release branch | |
+| 0021:D8:R10 | kept | ga-exit-criteria/A GA line can release from the branch of its major | rewritten 2026-12-22: one branch for each major |
 | 0021:D8:R11 | kept | library-ga-bar/Render output is plain data | |
 | 0021:D8:R12 | kept | library-ga-bar/Fetch and resolution failures are typed | |
 | 0021:D8:R13 | kept | library-ga-bar/Specs and documents match the code | |
@@ -45,14 +45,14 @@ The old text stays in git at that commit: `git show 18705155d2c7312029132c30d2b1
 | 0021:D10:R2 | kept | immutable-release-tags/A broken release is fixed forward | |
 | 0021:D10:R3 | kept | immutable-release-tags/A version-named registry tag keeps its content | |
 | 0021:D10:R4 | kept | immutable-release-tags/Documentation pins name fixed refs | |
-| 0021:D10:R5 | kept | release-branches/A maintenance branch comes from the cut action | |
+| 0021:D10:R5 | kept | release-branches/An older major is released from one branch | rewritten 2026-12-22: one branch for each major, cut by hand |
 | 0021:D10:R6 | kept | immutable-release-tags/Rulesets refuse tag changes | |
 | 0021:D10:R7 | kept | immutable-release-tags/Only the release app creates tags | |
 | 0021:D10:R8 | kept | immutable-release-tags/Immutable releases are staged | |
 | 0021:D10:R9 | kept | release-branches/Main and a branch never release one version | |
-| 0021:D10:R10 | kept | release-branches/No cut before the automation is proven | |
-| 0021:D10:R11 | kept | release-branches/A branch pull request runs main's checks | |
-| 0021:D10:R12 | kept | release-branches/A failed cut never strands a branch | |
+| 0021:D10:R10 | cut | cut-requirements.md: 0021:D10:R10 | cut 2026-12-22: no cut action and no sandbox proof |
+| 0021:D10:R11 | kept | release-branches/A branch is protected before it can release | rewritten 2026-12-22 |
+| 0021:D10:R12 | cut | cut-requirements.md: 0021:D10:R12 | cut 2026-12-22: no cut action |
 | 0021:D11:R1 | kept | controller-install-module/Install resolves the controller module from a registry | |
 | 0021:D11:R2 | kept | controller-install-module/A mirror gives the same install | |
 | 0021:D11:R3 | kept | controller-install-module/The module has its own version train | |
@@ -66,7 +66,7 @@ The old text stays in git at that commit: `git show 18705155d2c7312029132c30d2b1
 | 0021:D11:R11 | kept | controller-install-module/Uninstall removes what the inventory holds | |
 | 0021:D11:R12 | kept | controller-install-module/No module release is marked latest | |
 
-Totals: kept 56, cut 1, repo 0, moved 0 (merged 0). Sum 57, equal to the 57 old ids (D2 5, D6 3, D7 7, D8 14, D9 4, D10 12, D11 12; D1, D3, D4 and D5 have none). The new entry has 56 requirements, because the old D8 R5 is a tombstone with no behaviour. The old D10 R3 holds two promises (a version-named registry tag keeps its content, and a branch release never moves the latest pointers). Both stay in one requirement.
+Totals: kept 54, cut 3, repo 0, moved 0 (merged 0). Sum 57, equal to the 57 old ids (D2 5, D6 3, D7 7, D8 14, D9 4, D10 12, D11 12; D1, D3, D4 and D5 have none). The new entry had 56 requirements at the conversion, because the old D8 R5 is a tombstone with no behaviour; two were cut on 2026-12-22. The old D10 R3 holds two promises (a version-named registry tag keeps its content, and a branch release never moves the latest pointers). Both stay in one requirement.
 
 ## Decisions
 

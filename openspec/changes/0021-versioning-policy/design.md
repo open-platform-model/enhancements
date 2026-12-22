@@ -56,7 +56,7 @@ The first GA is 1.0.0 of the kernel library, the CLI and the controller, on core
 
 - **Waiver of "A stable line breaks as a new major".** Core 1.2.0 carries the schemas of the core beta line, so it breaks core 1.1.0 under a minor number. A GA release cannot pin a prerelease, and core 2.0.0 stays free for the next change of the model. The owner first accepted this in October 2026.
 - **What that waiver leaves behind.** The retired version 1 catalog line and the version 1 module fleet stay on core 1.1.0 and get no release for core 1.2.0. The catalog and the fleet on the main branches replace them.
-- **Waiver of "A GA line can cut a release branch".** The release-branch automation is built after 1.0.0, before the first breaking change for the next major lands on a main branch. A minimal release does not wait for a path it does not use, and until that change lands a fix for 1.x ships from the main branch.
+- **Waiver of "A GA line can release from the branch of its major".** The release path of a major branch is built after 1.0.0, before the first breaking change for the next major lands on a main branch. A minimal release does not wait for a path it does not use, and until that change lands a fix for 1.x ships from the main branch.
 - **Waiver of "The announced breaking change lands before GA".** The undelivered part of enhancement 0013 waits for the next major, because the first GA holds today's model only.
 - **The list for "Draft entries that would break GA are named".** Enhancements 0013, 0017 and 0026 are the draft entries marked breaking. The breaking part of each waits for the next major of the lines it breaks.
 - **A tag pin of the shared documentation workflow.** A repository names that workflow by release tag. The immutable-tag rulesets cover the repository that publishes it, so the tag is a fixed ref, and each repository records an exception where a scanner asks for a commit SHA.
@@ -67,13 +67,17 @@ The CLI refuses a controller only when its `MAJOR.MINOR` is above the CLI's own,
 
 ### Release tags are immutable
 
-No tag in a releasing organization repo is moved, deleted or re-created. A wrong release is fixed by the next version. A Go module retracts the bad one from its highest line. A version-named registry tag always names the content first pushed under it. Floating aliases (`latest`, per-PR and per-commit tags) may move. The module fleet is excluded for now. Three organization rulesets carry the guarantee for every actor: no tag update or deletion, with an empty bypass list; tag creation only by the release app; no deletion or force-push of a release branch. The CLI and the controller get immutable releases only after their draft-first flow ships a real release.
+No tag in a releasing organization repo is moved, deleted or re-created. A wrong release is fixed by the next version. A Go module retracts the bad one from its highest line. A version-named registry tag always names the content first pushed under it. Floating aliases (`latest`, per-PR and per-commit tags) may move. The module fleet is excluded for now. Three organization rulesets carry the guarantee for every actor: no tag update or deletion, with an empty bypass list; tag creation only by the release app; no deletion or force-push of a major branch. The CLI and the controller get immutable releases only after their draft-first flow ships a real release.
 
 The documentation site pins sources per site version, which is the reason for the rule. Once the CLI has tagged a site version, every source ref is a tag or a full commit SHA, and a pin moves only by a reviewed commit.
 
-### A released minor gets a lazy maintenance branch
+### A major that main has left gets one long-lived branch
 
-A fix for a released minor lands on `release/<tag-prefix>vX.Y`, cut by one automated action from the newest tag of that minor, only when a fix needs it. The branch changes only by pull request, is never deleted and releases only patches. It is cut only when `main` has moved to a higher minor, and `main` never releases that minor again, so two lines never compute one version. A branch release never moves `latest`. No branch is cut before the automation is proven in a sandbox repository. During beta there are no release branches.
+Each repository has at most one branch for each major, named `v<major>`: `v1` in core, the library, the CLI and the controller, and `v4` in the catalog. The branch releases patches and minors of its major, and `main` releases only a major that has no branch. A check refuses the other case on the release pull request and before the tag, so two lines never compute one version. The branch is cut by hand, once, just before the first breaking change for the next major lands on `main`, or earlier when a repository needs it. It has the protection of `main`, changes only by pull request and is never deleted. A fix lands on `main` first and then on the branch.
+
+`latest` and the GitHub Latest flag belong to the highest final version. A patch of the older major holds them while the next major is a prerelease, and loses them when the next major is final.
+
+This replaces a lazy branch for each minor, cut by an automated action and proven in a sandbox repository (owner decisions of 2026-12-13 and 2026-12-22). A cut happens about once for each repository and major, so an action does not pay for its upkeep, and the first real patch release from a branch is the proof.
 
 ### The controller installs from a registry module
 
@@ -116,6 +120,7 @@ Each rule reaches one of four layers. Convention writes the rule down. A claim i
 - Considered immutable releases for every repo at once; rejected because the CLI and controller attach assets late.
 - Considered a docs branch per fixed version; rejected because it froze every docs topic branch.
 - Considered a release branch at every release; rejected because most minors never need one.
+- Considered a branch for each released minor; rejected because the fixes of an older major go to its newest minor, and each more branch is one more place where a fix must land.
 - Considered keeping the embedded controller manifest; rejected because the controller would be the one workload not deployed as a module.
 - Considered embedding the module in the CLI; rejected because it brings back a second copy per release.
 - Considered versioning the module with the controller; rejected because the image digest does not exist at commit time.
