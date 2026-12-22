@@ -11,7 +11,7 @@ One versioning policy naming every kind of published OPM artifact: what a versio
 | Step | File | You learn | Time |
 | --- | --- | --- | --- |
 | 1 | [proposal.md](proposal.md) | What changes and why | 4 min |
-| 2 | [design.md](design.md) | How it works, and why this way | 10 min |
+| 2 | [design.md](design.md) | How it works, and why this way | 11 min |
 | 3 | [specs/](specs/) | Exactly what must hold | as needed |
 | 4 | [evidence/](evidence/) | The proof behind a claim | as needed |
 

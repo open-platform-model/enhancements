@@ -1,55 +1,42 @@
 ## Purpose
 
-Where a fix for a released minor lands. A lazy maintenance branch gives that fix a place, and the version-line rule keeps it and the main branch from releasing the same version.
+Where a fix or a minor of an older major is released. One long-lived branch for the major gives it a place, and the version-line rule keeps the branch and the main branch from releasing the same version.
 
 ## ADDED Requirements
 
-### Requirement: A maintenance branch comes from the cut action
+### Requirement: An older major is released from one branch
 
-In every in-scope repository, a maintenance branch SHALL be cut from the newest tag of its minor, by SemVer precedence, by the automated cut action. It SHALL change only through a pull request and SHALL never be deleted or force-pushed. Its release settings SHALL bump only the patch. It SHALL release nothing until it carries both the cut action's settings and a release workflow able to release from it.
+In every in-scope repository, a major that the main branch no longer releases SHALL be released from one branch named `v<major>`. The branch SHALL release patches and minors of that major only. It SHALL change only through a pull request and SHALL never be deleted or force-pushed.
 
-#### Scenario: A stray feature commit on the branch
+#### Scenario: A fix for the older major
 
-- **WHEN** a feature commit lands on a maintenance branch
-- **THEN** the branch still releases only a patch
+- **WHEN** the main branch works on major 2 and a fix is needed for major 1
+- **THEN** the fix is released as a version of major 1 from the branch `v1`
+
+#### Scenario: A breaking change on the branch
+
+- **WHEN** a commit marked breaking lands on the branch of a major
+- **THEN** the branch releases no version of the next major
 
 ### Requirement: Main and a branch never release one version
 
-A maintenance branch for a minor SHALL be cut only when the main branch's next release of that component is above that minor in `MAJOR.MINOR`, prereleases included, and the cut action SHALL refuse otherwise. Once the branch exists, the main branch's release path SHALL refuse any version of that minor.
+Once the branch of a major exists, the main branch's release path SHALL refuse any version of that major. The refusal SHALL come before the tag is made.
 
-#### Scenario: A cut while main is still on the minor
+#### Scenario: A fix on main after the cut
 
-- **WHEN** the cut action runs and main's next release is still in that minor
-- **THEN** the action refuses
+- **WHEN** the branch `v1` exists and a fix on the main branch would release a version of major 1
+- **THEN** the main branch's release path refuses it, and no tag is made
 
-#### Scenario: Main reaches a branch's minor
+#### Scenario: The first breaking change on main
 
-- **WHEN** a maintenance branch exists for a minor and the main branch's release path would release a version of that minor
-- **THEN** the main branch's release path refuses it
+- **WHEN** the branch `v1` exists and a breaking change lands on the main branch
+- **THEN** the main branch releases a version of major 2
 
-### Requirement: No cut before the automation is proven
+### Requirement: A branch is protected before it can release
 
-No maintenance branch SHALL be cut in an in-scope repository until the cut action, release workflows on maintenance branches and pull-request checks on them exist there, proven in the sandbox repository. The proof SHALL include a cut from a tag that predates them and the case where main and a branch would compute the same version.
-
-#### Scenario: A fix needed before the automation exists
-
-- **WHEN** a fix is needed for a released minor and the automation is not yet proven in the sandbox repository
-- **THEN** no maintenance branch is cut for that minor
-
-### Requirement: A branch pull request runs main's checks
-
-A pull request into a maintenance branch SHALL run the same required checks as a pull request into the main branch.
+The branch of a major SHALL have the same protection as the main branch before a release workflow that runs on it can read the release key. A pull request into the branch SHALL run the same required checks as a pull request into the main branch.
 
 #### Scenario: A backport pull request
 
-- **WHEN** a backport pull request targets a maintenance branch
-- **THEN** the same required checks run as for main
-
-### Requirement: A failed cut never strands a branch
-
-A cut that fails part-way SHALL leave either no branch or a branch that a re-run of the cut action finds at the cut tag's commit and completes.
-
-#### Scenario: A cut fails after the branch exists
-
-- **WHEN** a cut fails after creating the branch and the action runs again
-- **THEN** the second run finds the branch at the cut tag's commit and completes the cut
+- **WHEN** a pull request targets the branch of a major
+- **THEN** the same required checks run as for the main branch

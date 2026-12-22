@@ -15,7 +15,7 @@ In every in-scope repository, a tag SHALL keep the commit it was first pushed wi
 
 ### Requirement: A broken release is fixed forward
 
-A wrong or broken release SHALL be corrected only by a later release with a higher version. For a Go module the retraction SHALL be published from the module's highest line, even when the fix ships from a maintenance branch.
+A wrong or broken release SHALL be corrected only by a later release with a higher version. For a Go module the retraction SHALL be published from the module's highest line, even when the fix ships from the branch of an older major.
 
 #### Scenario: A bad Go release
 
@@ -24,7 +24,7 @@ A wrong or broken release SHALL be corrected only by a later release with a high
 
 ### Requirement: A version-named registry tag keeps its content
 
-A version-named registry tag pushed by an in-scope repository's release SHALL always resolve to the content first pushed under it. A release from a maintenance branch SHALL NOT move `latest` or the GitHub Latest flag.
+A version-named registry tag pushed by an in-scope repository's release SHALL always resolve to the content first pushed under it. Only the highest final version of a component SHALL hold `latest` and the GitHub Latest flag, so a release of an older major SHALL NOT take them from a newer final major.
 
 #### Scenario: A repeated push
 
@@ -33,7 +33,7 @@ A version-named registry tag pushed by an in-scope repository's release SHALL al
 
 ### Requirement: Documentation pins name fixed refs
 
-For every site version the CLI has tagged, every source ref the documentation site's version list names SHALL be a tag or a full commit SHA, never a branch name. A SHA SHALL name a commit reachable from that repository's main branch or from the maintenance branch of the corrected minor. A pin SHALL move only by a reviewed commit to the list.
+For every site version the CLI has tagged, every source ref the documentation site's version list names SHALL be a tag or a full commit SHA, never a branch name. A SHA SHALL name a commit reachable from that repository's main branch or from the branch of the corrected major. A pin SHALL move only by a reviewed commit to the list.
 
 #### Scenario: A docs fix for a released version
 
@@ -42,7 +42,7 @@ For every site version the CLI has tagged, every source ref the documentation si
 
 ### Requirement: Rulesets refuse tag changes
 
-Every in-scope repository SHALL be covered by active organization rulesets that refuse update and deletion of any tag and deletion or force-push of a maintenance branch. Each ruleset SHALL have an empty bypass list.
+Every in-scope repository SHALL be covered by active organization rulesets that refuse update and deletion of any tag and deletion or force-push of a major branch. Each tag ruleset SHALL have an empty bypass list.
 
 #### Scenario: An admin tries to delete a tag
 

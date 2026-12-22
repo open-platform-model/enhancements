@@ -76,13 +76,13 @@ GA releases SHALL be cut in this order: core, the kernel library, the controller
 - **WHEN** the controller module has no `v1` release
 - **THEN** the CLI does not reach GA
 
-### Requirement: A GA line can cut a release branch
+### Requirement: A GA line can release from the branch of its major
 
-Before a line of a repository that the immutable-tag rule covers reaches GA, that repository SHALL be able to cut a release branch. The cut action, release workflows on release branches and pull-request checks on them SHALL be in place there and proven in the sandbox repository.
+Before a line of a repository that the immutable-tag rule covers reaches GA, the release workflow and the pull-request checks of that repository SHALL work on the branch of the line's major.
 
-#### Scenario: GA without the automation
+#### Scenario: GA without a branch path
 
-- **WHEN** a repository has not proven the cut action in the sandbox
+- **WHEN** the release workflow of a repository runs on its main branch only
 - **THEN** its line does not reach GA
 
 ### Requirement: A waiver is a dated owner decision
