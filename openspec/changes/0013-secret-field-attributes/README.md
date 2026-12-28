@@ -11,7 +11,7 @@ Let an author mark which Kubernetes Secret a field belongs in with a CUE attribu
 | Step | File | You learn | Time |
 | --- | --- | --- | --- |
 | 1 | [proposal.md](proposal.md) | What changes and why | 2 min |
-| 2 | [design.md](design.md) | How it works, and why this way | 6 min |
+| 2 | [design.md](design.md) | How it works, and why this way | 7 min |
 | 3 | [specs/](specs/) | Exactly what must hold | as needed |
 | 4 | [evidence/](evidence/) | The proof behind a claim | as needed |
 

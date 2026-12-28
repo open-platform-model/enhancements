@@ -24,6 +24,8 @@ The author knows which fields are sensitive. The deployer knows where the data l
 
 Core is the only definition of the type, its arms and the named types for a Secret key and a Secret type. Catalogs import them. The old vocabulary (the `$`-prefixed marker fields, the discovery pyramid, the content-hash and name helpers) is deleted with no alias, because the two shapes cannot coexist on one field.
 
+The old vocabulary stays in core, without documentation, until the new type arrives. It leaves core in the same step and not before, so module authors meet one break and not two. The library hides the value of a secret in its error messages by the old marker field. It must know the new tag before a frontend takes that core release, because otherwise a refused password stands in the error.
+
 ### The schema declares, discovery finds
 
 A field is a secret because the module's config schema says so, never because a value says so. Each arm of the secret type carries a hidden tag that only core can write. Discovery follows aliases, embeddings, patterns, lists and disjunctions to the tagged arms, so it finds every form a module can declare and nothing that merely looks like a secret.
